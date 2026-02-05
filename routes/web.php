@@ -2,9 +2,6 @@
 
 declare(strict_types=1);
 
-use App\Http\Controllers\Auth\CallbackController;
-use App\Http\Controllers\Auth\RedirectController;
-use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PrivacyPolicyController;
 use App\Http\Controllers\TermsOfServiceController;
 use Illuminate\Session\Middleware\AuthenticateSession;
@@ -22,33 +19,12 @@ use Laravel\Jetstream\Http\Controllers\TeamInvitationController;
 |
 */
 
-Route::middleware('guest')->group(function () {
-    Route::get('/auth/redirect/{provider}', RedirectController::class)
-        ->name('auth.socialite.redirect')
-        ->middleware('throttle:10,1');
-    Route::get('/auth/callback/{provider}', CallbackController::class)
-        ->name('auth.socialite.callback')
-        ->middleware('throttle:10,1');
+Route::redirect('/', '/app');
 
-    Route::get('/login', function () {
-        return redirect()->away(url()->getAppUrl('login'));
-    })->name('login');
-
-    Route::get('/register', function () {
-        return redirect()->away(url()->getAppUrl('register'));
-    })->name('register');
-
-    Route::get('/forgot-password', function () {
-        return redirect()->away(url()->getAppUrl('forgot-password'));
-    })->name('password.request');
-});
-
-Route::get('/', HomeController::class);
+Route::redirect('/login', '/app/login')->name('login')->middleware('guest');
 
 Route::get('/terms-of-service', TermsOfServiceController::class)->name('terms.show');
 Route::get('/privacy-policy', PrivacyPolicyController::class)->name('policy.show');
-
-Route::redirect('/dashboard', url()->getAppUrl())->name('dashboard');
 
 Route::get('/team-invitations/{invitation}', [TeamInvitationController::class, 'accept'])
     ->middleware(['signed', 'verified', 'auth', AuthenticateSession::class])

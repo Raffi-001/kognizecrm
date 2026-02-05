@@ -12,21 +12,11 @@ final class MacroServiceProvider extends ServiceProvider
     public function boot(): void
     {
         URL::macro('getAppUrl', function (string $path = ''): string {
-            $baseUrl = config('app.url');
-            $parsed = parse_url((string) $baseUrl);
-            $scheme = $parsed['scheme'] ?? 'https';
-            $host = 'app.'.($parsed['host'] ?? 'localhost');
-
-            return $scheme.'://'.$host.'/'.ltrim($path, '/');
+            return url('app/'.ltrim($path, '/'));
         });
 
         URL::macro('getPublicUrl', function (string $path = ''): string {
-            $baseUrl = config('app.url');
-            $parsed = parse_url((string) $baseUrl);
-            $scheme = $parsed['scheme'] ?? 'https';
-            $host = $parsed['host'] ?? 'localhost';
-
-            return $scheme.'://'.$host.'/'.ltrim($path, '/');
+            return url($path);
         });
     }
 }

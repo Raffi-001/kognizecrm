@@ -5,20 +5,9 @@ declare(strict_types=1);
 use App\Models\Task;
 use App\Models\Team;
 use App\Models\User;
-use App\Models\UserSocialAccount;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
-
-test('user has many social accounts', function () {
-    $user = User::factory()->create();
-    $socialAccount = UserSocialAccount::factory()->create([
-        'user_id' => $user->id,
-    ]);
-
-    expect($user->socialAccounts->first())->toBeInstanceOf(UserSocialAccount::class)
-        ->and($user->socialAccounts->first()->id)->toBe($socialAccount->id);
-});
 
 test('user belongs to many tasks', function () {
     $user = User::factory()->create();
